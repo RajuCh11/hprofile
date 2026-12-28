@@ -10,7 +10,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Java 21 (SonarScanner requires 21+)
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -30,6 +30,7 @@ jobs:
 
       - name: Sonar scan
         run: |
+          export SONAR_SCANNER_JAVA_HOME=$JAVA_HOME
           sonar-scanner \
             -Dsonar.host.url=${{ secrets.SONAR_URL }} \
             -Dsonar.token=${{ secrets.SONAR_TOKEN }} \
