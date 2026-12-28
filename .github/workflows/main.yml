@@ -1,0 +1,10 @@
+name: github_01
+
+on: workflow_dispatch
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testing workflow
+        run: echo "testing successfull"
